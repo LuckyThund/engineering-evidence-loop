@@ -62,14 +62,20 @@ COMPAT = {
 }
 # A model pi's catalog does not know gets these limits; tune them for yours.
 UNKNOWN_MODEL = {"input": ["text"], "contextWindow": 128000, "maxTokens": 16384}
-NOTE = (
-    "You are working on an engineering task. Your tools act on the task's Linux"
-    " container, whose working directory is {workdir}; it has no internet"
-    " access. Read the whole instruction and the files it points to, put every"
-    " deliverable exactly where and in the format the instruction asks, and"
-    " check what you wrote. When you are done, reply with a short summary of"
-    " what you delivered and where."
-)
+NOTE = """
+Complete the engineering task in the isolated workspace at {workdir}.
+Read the full instructions and inspect the referenced inputs. Identify the
+required deliverables, exact file paths, formats, and acceptance criteria.
+
+Save a usable first version early. Reopen each saved deliverable and
+check that it opens, contains the required content, and agrees with the
+underlying calculations. Verify important units and independently
+cross-check consequential results where practical. Fix discrepancies and
+repeat the affected checks.
+
+Finish with a short summary of the files you produced, the checks you
+actually performed, and any gaps you could not resolve.
+"""
 
 
 def provider() -> tuple[str, dict[str, Any]]:
